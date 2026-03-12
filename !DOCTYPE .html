@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Document Portal</title>
+<style>
+    /* First page styles */
+    body {
+        font-family: Arial, sans-serif;
+        background-color: #f2f2f2;
+        margin: 0;
+        padding: 0;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        overflow: hidden;
+    }
+
+    .container {
+        background-color: #fff;
+        padding: 50px 40px;
+        border-radius: 8px;
+        box-shadow: 0 0 15px rgba(0,0,0,0.2);
+        text-align: center;
+        width: 300px;
+    }
+
+    h2 {
+        margin-bottom: 30px;
+        color: #333;
+        font-size: 1.2rem;
+    }
+
+    #checkDocs {
+        padding: 12px 25px;
+        font-size: 1rem;
+        background-color: #0073e6;
+        color: white;
+        border: none;
+        border-radius: 5px;
+        cursor: pointer;
+        transition: background 0.2s;
+    }
+
+    #checkDocs:hover {
+        background-color: #005bb5;
+    }
+
+    /* Popup styles */
+    #popup {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%) scale(0);
+        background-color: #fff0f5;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 0 30px rgba(0,0,0,0.4);
+        transition: transform 0.4s;
+        z-index: 10;
+        text-align: center;
+        max-width: 90%;
+        overflow: hidden;
+    }
+
+    #popup.show {
+        transform: translate(-50%, -50%) scale(1);
+    }
+
+    /* Decorative name styles */
+    .name {
+        font-weight: bold;
+        color: #e91e63;
+        display: inline-block;
+        margin: 3px;
+        user-select: none;
+    }
+
+    .small { font-size: 18px; }
+    .medium { font-size: 30px; }
+    .large { font-size: 50px; }
+
+    /* Line decorations */
+    .line {
+        width: 60%;
+        height: 2px;
+        background-color: #e91e63;
+        margin: 10px auto;
+        border-radius: 2px;
+    }
+
+    /* Emoji floating */
+    .emoji {
+        font-size: 2rem;
+        animation: float 2s infinite;
+        display: inline-block;
+        margin: 5px;
+    }
+
+    @keyframes float {
+        0% { transform: translateY(0px); }
+        50% { transform: translateY(-20px); }
+        100% { transform: translateY(0px); }
+    }
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h2>Welcome to the Document Portal</h2>
+    <button id="checkDocs">Check your documents here →</button>
+</div>
+
+<!-- Popup -->
+<div id="popup">
+    <div class="line"></div>
+    <div>
+        <span class="name small">Piyu</span>
+        <span class="name medium">Piyu</span>
+        <span class="name large">Piyu</span>
+        <span class="name medium">Piyu</span>
+        <span class="name small">Piyu</span>
+    </div>
+    <div class="line"></div>
+    <h1>Happy 3 Months, My Love! 💕</h1>
+    <p>Every moment with you, Piyu, is magical. Forever yours! 🌹🥰💍</p>
+    <div id="emojis">🎉💖🌹🥰💍🎈</div>
+</div>
+
+<script>
+    const button = document.getElementById('checkDocs');
+    const popup = document.getElementById('popup');
+
+    button.addEventListener('click', () => {
+        popup.classList.add('show');
+
+        // Floating emojis effect
+        const emojisContainer = document.getElementById('emojis');
+        for (let i = 0; i < 30; i++) {
+            const emoji = document.createElement('span');
+            emoji.className = 'emoji';
+            const emojiList = ['💖', '🥰', '🌹', '🎉', '💍', '🎈', '✨', '❤️'];
+            emoji.textContent = emojiList[Math.floor(Math.random() * emojiList.length)];
+            emoji.style.left = Math.random() * window.innerWidth + 'px';
+            emoji.style.top = Math.random() * window.innerHeight + 'px';
+            emoji.style.position = 'absolute';
+            emoji.style.fontSize = (20 + Math.random()*50) + 'px';
+            document.body.appendChild(emoji);
+
+            setTimeout(() => { emoji.remove(); }, 4000 + Math.random()*3000);
+        }
+    });
+</script>
+
+</body>
+</html>
